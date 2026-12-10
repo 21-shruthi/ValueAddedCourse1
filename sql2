@@ -1,0 +1,68 @@
+-- Delete old tables
+DROP TABLE IF EXISTS Students;
+DROP TABLE IF EXISTS Departments;
+
+-- Create Departments table
+CREATE TABLE Departments (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(50)
+);
+
+-- Create Students table
+CREATE TABLE Students (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50),
+    Marks INT,
+    Dept_ID INT,
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID)
+);
+
+-- Insert Department records
+INSERT INTO Departments VALUES
+(1, 'CSE'),
+(2, 'ECE'),
+(3, 'IT'),
+(4, 'EEE');
+
+-- Insert Student records
+INSERT INTO Students VALUES
+(101, 'Arun', 85, 1),
+(102, 'Bala', 70, 2),
+(103, 'Priya', 95, 1),
+(104, 'Kavin', 60, 3),
+(105, 'Divya', 80, 2);
+
+-- QUESTION 1
+SELECT *
+FROM Students
+WHERE Marks > (SELECT AVG(Marks) FROM Students);
+
+-- QUESTION 2
+SELECT *
+FROM Students
+WHERE Marks = (SELECT MAX(Marks) FROM Students);
+
+-- QUESTION 3
+SELECT Student_Name
+FROM Students
+WHERE Dept_ID IN (
+    SELECT Dept_ID
+    FROM Departments
+    WHERE Dept_Name = 'CSE'
+);
+
+-- QUESTION 4
+SELECT Student_Name, Marks
+FROM Students
+WHERE Marks > (
+    SELECT Marks
+    FROM Students
+    WHERE Student_Name = 'Bala'
+);
+
+-- QUESTION 5
+SELECT Dept_Name
+FROM Departments
+WHERE Dept_ID IN (
+    SELECT Dept_ID FROM Students
+);
